@@ -1,0 +1,86 @@
+### Alunos
+
+GET http://localhost:5000/alunos
+
+### Buscar aluno por id
+GET http://localhost:5000/alunos/1
+
+### Criar aluno
+POST http://localhost:5000/alunos
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "matricula": "202401-010"
+}
+
+### Atualizar aluno
+PUT http://localhost:5000/alunos/1
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva Souza",
+  "matricula": "202401-011"
+}
+
+### Excluir aluno
+DELETE http://localhost:5000/alunos/1
+
+### Equipamentos
+GET http://localhost:5000/equipamentos
+GET http://localhost:5000/equipamentos/disponiveis
+
+### Criar equipamento
+POST http://localhost:5000/equipamentos
+Content-Type: application/json
+
+{
+  "nome": "Tablet Samsung",
+  "numero_patrimonio": "PAT-2001",
+  "status": "DISPONIVEL"
+}
+
+### Atualizar equipamento
+PUT http://localhost:5000/equipamentos/1
+Content-Type: application/json
+
+{
+  "nome": "Notebook Dell",
+  "numero_patrimonio": "PAT-1007"
+}
+
+### Alterar status do equipamento
+PATCH http://localhost:5000/equipamentos/1/status
+Content-Type: application/json
+
+{
+  "status": "MANUTENCAO"
+}
+
+### Empréstimos
+GET http://localhost:5000/emprestimos
+GET http://localhost:5000/emprestimos/ativos
+GET http://localhost:5000/emprestimos/atrasados
+
+### Registrar empréstimo
+POST http://localhost:5000/emprestimos
+Content-Type: application/json
+
+{
+  "aluno_id": 1,
+  "equipamento_id": 2,
+  "data_limite_devolucao": "2026-08-30 18:00:00",
+  "observacoes": "Uso durante atividade prática"
+}
+
+### Registrar devolução
+PUT http://localhost:5000/emprestimos/1/devolucao
+
+### Dashboard
+GET http://localhost:5000/dashboard
+
+### Resposta esperada
+{
+  "success": true,
+  "data": {}
+}
